@@ -24,20 +24,20 @@ review pass. Recommended checklist lives in the docs repo discussion
 ## TODO
 
 - [x] **Add markdownlint** via nvim-lint (`markdownlint-cli2`, installed + wired in
-      `lua/plugins/lint.lua`). `MD041`/`MD013` give real signal. MD013 wraps at the
-      80-col default; if `sysadmin-docs` wants different, drop a
-      `.markdownlint-cli2.yaml` in that repo and markdownlint-cli2 auto-discovers it.
-- [x] **Install LanguageTool** (6.6 standalone jar, `java -jar`; wrapper at
-      `~/.local/bin/languagetool`). Wired via nvim-lint in `lua/plugins/lint.lua`,
-      run **on save only** for plain-prose fts (JVM is slow). Catches actual
-      grammar errors (word repetition, missing words, concise rewrites) that
-      write-good can't.
+      `lua/plugins/lint.lua`). `MD041` gives real signal. `MD013` (line length) is
+      too noisy and is now disabled in the global base config
+      (`markdownlint/.markdownlint.jsonc`); a repo can re-enable it in its own
+      `.markdownlint-cli2.yaml`, which merges on top.
+- [x] ~~**Install LanguageTool**~~ — removed: Mason has no `languagetool` package
+      (only the `ltex-ls`/`ltex-ls-plus` LSPs), so the JVM wrapper is no longer
+      part of the pipeline.
 - [x] **Tune write-good** (`lua/plugins/lint.lua`): passive/weasel/adverb rules
       disabled (noise for imperative how-to prose); runs at INFO severity.
       write-good is now on the fast path alongside proselint/vale/markdownlint.
 - [x] **Other linters added**: `proselint`, `vale` (Microsoft/Google/write-good
-      styles, default at `~/.config/nvim/vale/`), `chktex` (LaTeX structural),
-      and `typos` (misspellings inside code comments across all filetypes).
+      styles, default at `~/.config/nvim/vale/`), and `typos` (misspellings
+      inside code comments across all filetypes). `chktex` was dropped: Mason has
+      no package for it.
 - [ ] For `sysadmin-docs` specifically: fix `Acadia VMs` typo
       ("monitioring"), optionally adopt `~/.config/nvim/vale/.vale.ini` + a repo
       `.vale.ini` for project voice, and wire tools into a `make lint`/
@@ -48,7 +48,9 @@ review pass. Recommended checklist lives in the docs repo discussion
 ## Where things are wired (this config)
 
 - `lua/plugins/lint.lua` — the nvim-lint prose-linting setup.
+- `lua/plugins/lsp.lua` — Mason installs any missing linter binaries.
 - `lua/config/options.lua` — PATH (`~/.local/bin`, mason/bin) + `VALE_CONFIG_PATH`.
 - `~/.config/nvim/vale/` — fallback Vale config + synced styles.
-- Binaries: write-good (mason), markdownlint-cli2 + proselint + vale + typos +
-  languagetool wrapper in `~/.local/bin`, chktex (system).
+- `~/.config/nvim/markdownlint/` — markdownlint base config (MD013 off).
+- Binaries: all Mason-managed — `markdownlint-cli2`, `proselint`, `vale`,
+  `write-good`, `typos`.

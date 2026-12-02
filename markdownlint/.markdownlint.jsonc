@@ -1,0 +1,10 @@
+// Base markdownlint config, passed to markdownlint-cli2 via `--config`
+// (see lua/plugins/lint.lua). It is only a *base*: markdownlint-cli2 still
+// discovers and merges a project's own .markdownlint* config on top, so a
+// repo can re-enable or retune any of these rules.
+{
+  // MD013/line-length: too noisy for reflowed technical prose. ProseLint
+  // itself has no line-length check, so this rule was the only source of
+  // line-length diagnostics in the prose-linting stack.
+  "MD013": false
+}

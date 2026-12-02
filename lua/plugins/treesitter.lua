@@ -1,38 +1,37 @@
 return {
 	{
 		"nvim-treesitter/nvim-treesitter",
+		-- `main` is the rewrite for Neovim 0.11+ / 0.12. It also provides the
+		-- modules this config already used (`nvim-treesitter.config` /
+		-- `nvim-treesitter.install`). Do not pin `master`: it is archived, and
+		-- its custom directives break on Neovim 0.12 (captures are TSNode[]).
+		branch = "main",
+		-- The rewrite does not support lazy-loading.
+		lazy = false,
 		build = ":TSUpdate",
 		config = function()
-			local installed = require("nvim-treesitter.config").get_installed()
-			local ensure_installed = {
+			-- No-op for parsers that are already installed (and whose queries
+			-- have been linked into the install dir).
+			require("nvim-treesitter").install({
 				"bash",
 				"comment",
+				"csv",
+				"go",
+				"json",
+				"latex",
 				"lua",
 				"markdown",
 				"markdown_inline",
 				"r",
 				"rnoweb",
+				"rust",
+				"tsx",
 				"yaml",
-				"latex",
-				"csv",
-			}
-			local installed_set = {}
-			for _, lang in ipairs(installed) do
-				installed_set[lang] = true
-			end
-			local to_install = {}
-			for _, lang in ipairs(ensure_installed) do
-				if not installed_set[lang] then
-					table.insert(to_install, lang)
-				end
-			end
-			if #to_install > 0 then
-				require("nvim-treesitter.install").install(to_install, { summary = true })
-			end
+			})
 		end,
 	},
-    {
-        "VPavliashvili/json-nvim",
-        ft = "json",
-    }
+	{
+		"VPavliashvili/json-nvim",
+		ft = "json",
+	},
 }

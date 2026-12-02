@@ -1,7 +1,7 @@
 -- Put local + mason-managed binaries on PATH so linters and other CLIs resolve
 -- regardless of the shell nvim was launched from (prose linters, spell checkers,
--- LanguageTool wrapper, etc.).
-local path_sep = vim.loop.os_uname().version:match("Windows") and ";" or ":"
+-- etc.).
+local path_sep = vim.uv.os_uname().version:match("Windows") and ";" or ":"
 local extra_bins = {
 	vim.fs.normalize(vim.env.HOME .. "/.local/bin"),
 	vim.fs.joinpath(vim.fn.stdpath("data"), "mason/bin"),

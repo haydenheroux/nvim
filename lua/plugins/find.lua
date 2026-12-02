@@ -1,7 +1,6 @@
 return {
 	{
 		"nvim-telescope/telescope.nvim",
-		tag = "0.1.8",
 		dependencies = {
 			"nvim-lua/plenary.nvim",
 		},
@@ -41,6 +40,8 @@ return {
 	},
 	{
 		"ThePrimeagen/harpoon",
+		-- Compatibility pin: upstream `master` is the deprecated harpoon v1;
+		-- `harpoon2` is the maintained branch.
 		branch = "harpoon2",
 		dependencies = { "nvim-telescope/telescope.nvim", "nvim-lua/plenary.nvim" },
 		config = function()
