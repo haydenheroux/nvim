@@ -9,15 +9,21 @@ return {
 		config = function()
 			require("mason").setup()
 
-			-- Tools used by nvim-lint (lua/plugins/lint.lua) and formatter.nvim
+			-- Tools used by nvim-lint (lua/plugins/lint.lua) and conform.nvim
 			-- (lua/plugins/formatter.lua). They resolve from mason/bin, which
-			-- lua/config/options.lua puts on PATH. Anything Mason does not ship is
-			-- not part of the pipeline at all.
+			-- lua/config/options.lua puts on PATH. `gofmt` comes from the Go
+			-- toolchain; everything else is Mason-managed.
 			local tools = {
+				"black",
+				"clang-format",
 				"google-java-format",
+				"latexindent",
 				"markdownlint-cli2",
 				"ormolu",
+				"prettier",
+				"prettierd",
 				"proselint",
+				"stylua",
 				"typos",
 				"vale",
 				"write-good",
@@ -50,8 +56,8 @@ return {
 				-- Mason installs any configured server that is missing.
 				ensure_installed = vim.tbl_keys(configs),
 				-- v2 defaults to enabling every *installed* server; keep it to the
-				-- servers configured below (otherwise basedpyright, ltex-ls-plus,
-				-- etc. attach silently).
+				-- servers configured below (otherwise unrelated servers attach
+				-- silently).
 				automatic_enable = false,
 			})
 
@@ -115,7 +121,6 @@ return {
 				vim.diagnostic.jump({ count = -1, float = true })
 			end, { desc = "Jump to previous diagnostic" })
 			vim.keymap.set("n", "<leader>..", "<cmd>Lspsaga code_action<cr>", { desc = "Perform code action" })
-			vim.keymap.set("n", "<leader>.f", "<cmd>Format<cr>", { desc = "Format this buffer" })
 			vim.keymap.set("n", "<leader>h", "<cmd>Lspsaga hover_doc<cr>", { desc = "Hover the symbol" })
 			vim.keymap.set("n", "<leader>r", "<cmd>Lspsaga rename ++project<cr>", { desc = "Rename the symbol" })
             vim.keymap.set("n", '<leader>`', '<cmd>Lspsaga term_toggle<cr>', { desc = "Open a temporary terminal" })

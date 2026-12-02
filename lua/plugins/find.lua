@@ -11,19 +11,11 @@ return {
 			local conf = require("telescope.config").values
 			vim.keymap.set("n", "<leader>fg", function()
 				local files = vim.fn.systemlist("git ls-files")
-				local git_root = vim.fn.systemlist("git rev-parse --show-toplevel")[1]
-				if git_root and git_root:match("go/src/merge$") then
-					local ignore_patterns = {
-						"_templ%.go$",
-						"main%.css$",
-					}
-					files = vim.tbl_filter(function(f)
-						for _, pat in ipairs(ignore_patterns) do
-							if f:match(pat) then return false end
-						end
-						return true
-					end, files)
-				end
+				-- `templ generate` emits a *_templ.go companion for every .templ
+				-- source; edit the source, not the generated file.
+				files = vim.tbl_filter(function(f)
+					return not f:match("_templ%.go$")
+				end, files)
 				if #files == 0 then return end
 				require("telescope.pickers").new({}, {
 					prompt_title = "Git Files",

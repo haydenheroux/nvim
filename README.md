@@ -17,7 +17,7 @@ Neovim configuration.
 | [kdheepak/cmp-latex-symbols](https://github.com/kdheepak/cmp-latex-symbols) | LaTeX symbol completion |
 | [lervag/vimtex](https://github.com/lervag/vimtex) | LaTeX filetype plugin |
 | [lewis6991/gitsigns.nvim](https://github.com/lewis6991/gitsigns.nvim) | Git integration |
-| [mhartington/formatter.nvim](https://github.com/mhartington/formatter.nvim) | formatter integration |
+| [stevearc/conform.nvim](https://github.com/stevearc/conform.nvim) | formatter integration |
 | [mfussenegger/nvim-jdtls](https://github.com/mfussenegger/nvim-jdtls) | Java LSP (jdtls) |
 | [mfussenegger/nvim-lint](https://github.com/mfussenegger/nvim-lint) | linter integration |
 | [micangl/cmp-vimtex](https://github.com/micangl/cmp-vimtex) | LaTeX reference completion |
